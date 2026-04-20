@@ -1,0 +1,22 @@
+{
+  "name": "Countess Nocturne",
+  "spawn": { "x": 136, "y": 96 },
+  "defaultAnimation": "idle",
+  "spriteSheet": "sprite.svg",
+  "wanderPhase": 0.8,
+  "paletteLocks": {
+    "corsetShadow": "#1A0C12",
+    "corsetHighlight": "#8B0000",
+    "eyes": "#FFD400"
+  },
+  "animations": {
+    "idle": {
+      "frameDuration": 220,
+      "frames": ["idle-0", "idle-1"]
+    }
+  },
+  "frames": {
+    "idle-0": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "idle-1": { "x": 16, "y": 0, "w": 16, "h": 20 }
+  }
+}

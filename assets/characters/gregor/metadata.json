@@ -1,0 +1,21 @@
+{
+  "name": "Gregor",
+  "spawn": { "x": 224, "y": 96 },
+  "defaultAnimation": "idle",
+  "spriteSheet": "sprite.svg",
+  "wanderPhase": 1.7,
+  "paletteLocks": {
+    "coat": "#2A2A2A",
+    "gloves": "#111111"
+  },
+  "animations": {
+    "idle": {
+      "frameDuration": 220,
+      "frames": ["idle-0", "idle-1"]
+    }
+  },
+  "frames": {
+    "idle-0": { "x": 0, "y": 0, "w": 16, "h": 20 },
+    "idle-1": { "x": 16, "y": 0, "w": 16, "h": 20 }
+  }
+}

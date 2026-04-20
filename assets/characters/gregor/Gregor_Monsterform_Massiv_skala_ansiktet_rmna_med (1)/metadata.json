@@ -1,0 +1,30 @@
+{
+  "character": {
+    "id": "ac257c5c-a3d6-4995-8552-d92a509524b4",
+    "name": "Gregor (Monsterform): Massiv skala, ansiktet r\u00e4mna med facetterade \u00f6gon, torso t\u00e4ckt av m\u00e4nskliga \u00f6gon och v\u00e5ta, v\u00e5giga tentakler",
+    "prompt": "Gregor (Monsterform): Massiv skala, ansiktet r\u00e4mna med facetterade \u00f6gon, torso t\u00e4ckt av m\u00e4nskliga \u00f6gon och v\u00e5ta, v\u00e5giga tentakler",
+    "size": {
+      "width": 68,
+      "height": 68
+    },
+    "template_id": "mannequin",
+    "directions": 8,
+    "view": "low top-down",
+    "created_at": "2026-04-20T12:22:21.153695+00:00"
+  },
+  "frames": {
+    "rotations": {
+      "south": "rotations/south.png",
+      "south-east": "rotations/south-east.png",
+      "east": "rotations/east.png",
+      "north-east": "rotations/north-east.png",
+      "north": "rotations/north.png",
+      "north-west": "rotations/north-west.png",
+      "west": "rotations/west.png",
+      "south-west": "rotations/south-west.png"
+    },
+    "animations": {}
+  },
+  "export_version": "2.0",
+  "export_date": "2026-04-20T13:12:29.298082"
+}
