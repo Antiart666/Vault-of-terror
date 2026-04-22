@@ -663,16 +663,29 @@ export class VaultStoryScene extends Phaser.Scene {
     const choices = obstacle.options.map((option) => ({
       label: option.label,
       onSelect: () => {
-        this.showStoryOutcome({
-          kicker: obstacle.title,
-          title: "Edmund Graves",
-          body: `${option.outcome}\n\n— ${obstacle.countessReaction}`,
-          buttonLabel: "Undersök vidare",
-          onContinue: () => {
-            this.gameState.clearRoomObstacle(room.id);
-            onCleared();
-          },
-        });
+        if (option.correct) {
+          this.showStoryOutcome({
+            kicker: obstacle.title,
+            title: "Edmund Graves",
+            body: `${option.outcome}\n\n— ${obstacle.countessReaction}`,
+            buttonLabel: "Undersök vidare",
+            onContinue: () => {
+              this.gameState.clearRoomObstacle(room.id);
+              onCleared();
+            },
+          });
+        } else {
+          this.showStoryOutcome({
+            kicker: obstacle.title,
+            title: "Fel Metod",
+            body: option.outcome,
+            buttonLabel: "Försök igen",
+            variant: "death",
+            onContinue: () => {
+              this.openObstacleScene(room, obstacle, onCleared);
+            },
+          });
+        }
       },
     }));
 

@@ -144,14 +144,17 @@ export const ROOM_DEFINITIONS = Object.freeze({
         {
           label: "Förklara att fiskar saknar lungor för gränspolishandlingar",
           outcome: "Edmund håller ett poänglöst föredrag om andningsbiologi. Fisken dör av tristess och ger upp hindret av ren leda.",
+          correct: true,
         },
         {
           label: "Visa läkarlegitimation som officiellt dokument",
-          outcome: "Fisken inspekterar legitimationen med sina döda ögon. Den verkar vagt godkänd av det officiella formatet och driver bort.",
+          outcome: "Fisken inspekterar legitimationen, bits i den och spärrar vägen dubbelt så trotsigt. -10 Värdighet.",
+          correct: false,
         },
         {
           label: "Kasta ett kex med vetenskaplig precision",
-          outcome: "Kexet landar exakt tre centimeter framför fisken. Den nappar. Edmund noterar: 'Beteendet konsekvent med ryggradsdjurens triangulära stimulusrespons.'",
+          outcome: "Kexet landar tre centimeter från fisken. Den nappar kexet men spärrar sedan vägen dubbelt så trotsigt. -10 Logik.",
+          correct: false,
         },
       ],
     },
@@ -183,15 +186,18 @@ export const ROOM_DEFINITIONS = Object.freeze({
       options: [
         {
           label: "Nyp dig själv som empiriskt bevis på mänsklig existens",
-          outcome: "Edmund nypas. 'Cogito ergo sum!' ropar han. Statyn öppnar porten för att slippa lyssna på mer filosofi.",
+          outcome: "Edmund nypas upprepade gånger med allt mer desperation. Statyn verkar road och rör sig inte. -10 Kroppslig integritet.",
+          correct: false,
         },
         {
           label: "Citera Descartes direkt in i stenansiktet",
           outcome: "Edmund citerar Meditationerna punkt för punkt. Statyn ger upp principiellt och öppnar porten för att slippa en andra deduktion.",
+          correct: true,
         },
         {
           label: "Mät statyns vinklar med klinisk precision",
-          outcome: "Edmund drar fram vinkelmätaren. Statyn bli så förvirrad av den vetenskapliga processen att dess vilja att blockera vägen kollapsar strukturellt.",
+          outcome: "Edmund drar fram vinkelmätaren. Statyn böjer sig mot honom och välter hela instrumentet. -10 Precision.",
+          correct: false,
         },
       ],
     },
@@ -231,14 +237,17 @@ export const ROOM_DEFINITIONS = Object.freeze({
           {
             label: "Håll ett föredrag om ljusbrytningens fysik",
             outcome: "Edmund analyserar reflexvinklar och dispersionsindex tills spegeln spricker av intellektuell utmattning.",
+            correct: true,
           },
           {
             label: "Täck över den med rökrocken på ett kliniskt vis",
-            outcome: "Edmund lyfter rökrocken och lägger den metodiskt över spegeln. 'Synen eliminerad, problemet löst', antecknar han.",
+            outcome: "Spegeln kastar tillbaka rökrocken med avsmak och skriker ännu högre om Edmunds knappar. -10 Tilltro.",
+            correct: false,
           },
           {
             label: "Skäll ut den för brist på myndighetsbeslut",
-            outcome: "Edmund kräver spegelns tillståndshandlingar. Den spricker av förakt, men vägen är fri.",
+            outcome: "Spegeln skrattar åt myndighetsskället och förstärker sin estetiska kritik med en bild Edmund aldrig glömmer. -10 Självbild.",
+            correct: false,
           },
         ],
       },
@@ -293,14 +302,17 @@ export const ROOM_DEFINITIONS = Object.freeze({
           {
             label: "Räta ut den med kirurgisk tång och medicinsk auktoritet",
             outcome: "Edmund applicerar tången precist. Gaffeln rätar ut sig med ett knarrande ljud av kapitulation.",
+            correct: true,
           },
           {
             label: "Använd pålen som nödimproviserad ätpinne",
-            outcome: "Edmund kastar upp näsan och äter med pålen som om det vore ett aktivt metodval snarare än desperation.",
+            outcome: "Pålen fastnar i duken. Bordet välter. Gaffeln knutar sig ännu hårdare i protest. -10 Bordsmanér.",
+            correct: false,
           },
           {
             label: "Förklara att metall saknar fackliga rättigheter",
-            outcome: "Edmund håller ett juridiskt korrigerat föredrag om metallens civilrättsliga status. Gaffeln rätar ut sig av ren rädsla för en fortsättning.",
+            outcome: "Gaffeln knycker åt sig Edmunds anteckningsbok och viker ihop den demonstrativt. -10 Juridisk auktoritet.",
+            correct: false,
           },
         ],
       },
@@ -341,15 +353,18 @@ export const ROOM_DEFINITIONS = Object.freeze({
         options: [
           {
             label: "Kategorisera böckerna metodiskt efter mögelhalt",
-            outcome: "Edmund börjar med grad 1 (lätt fukt) och arbetar upp till grad 5 (aktivt levande). Hyllan erkänner systemet.",
+            outcome: "Böckerna accepterar inte mögel som primärt attribut och vandrar demonstrativt om i protest. -10 Arkivkompetens.",
+            correct: false,
           },
           {
             label: "Vägra röra dem tills de följer Deweys decimalsystem",
             outcome: "Edmund sätter sig i stolen och väntar med armarna i kors. Hyllan kapitulerar efter tolv minuter.",
+            correct: true,
           },
           {
             label: "Läs anatomibok högt i allt för högt tempo",
-            outcome: "Edmunds monotona uppläsning av kapitel 4 om mjältens struktur sänder biblioteket i ett djupt, mekaniskt dvala.",
+            outcome: "Böckerna flyger i väggarna av irritation och parar samman sig till ett nytt vredgat klot. Edmund jagas ut. -10 Läskunnighet.",
+            correct: false,
           },
         ],
       },
@@ -391,14 +406,17 @@ export const ROOM_DEFINITIONS = Object.freeze({
           {
             label: "Förklara byxornas evolutionära fördelar i lera",
             outcome: "Edmund håller ett föredrag om textiliens roll i mänsklighetens överlevnad. Greven blir förvirrad och drar in sina tentakler.",
+            correct: true,
           },
           {
             label: "Hävda att byxor är en social konstruktion sedan länge",
-            outcome: "Edmund gestikulerar mot trouserna och talar om konventioner och kapital. Greven verkar djupt förbryllad och ger Edmund passagetillstånd.",
+            outcome: "Greven tar detta som ett medgivande och kräver att Edmund tar av sig byxorna som gest av solidaritet. -10 Värdighet.",
+            correct: false,
           },
           {
             label: "Demonstrera byxfabrikens trådtäthet som bevis",
-            outcome: "Edmund zoomar in på trådarna med luppen och citerar fibersspecifikationer. Porträttgreven drar sig tillbaka i ren informatörsfrustration.",
+            outcome: "Edmund river en söm för att visa trådarna. Byxorna börjar lossna. Greven skrattar med hela gobelängen. -10 Självkänsla.",
+            correct: false,
           },
         ],
       },
@@ -440,14 +458,17 @@ export const ROOM_DEFINITIONS = Object.freeze({
           {
             label: "Testa innehållet med lackmuspapper och noter",
             outcome: "Edmund håller lackmuspapper mot kolven och dikterar observationer. Slemmet slutar sjunga och accepterar sin plats i vetenskapen.",
+            correct: true,
           },
           {
             label: "Hota med rengöringsmedel och skarp röst",
-            outcome: "Edmund lyfter flaskan med Domestos och räknar till tre. Slemmet tystnar omedelbart och sluter sig av självbevarelsedrift.",
+            outcome: "Slemmet uppfattar hotet som utmaning och sjunger ännu sorligare. Edmund tappar hörseln i vänster öra. -10 Hörsel.",
+            correct: false,
           },
           {
             label: "Sjung om brittisk skattelagstiftning i svar",
-            outcome: "Edmund sjunger paragraf 12b av 1891 års stämpelskattlag. Slemmet dör av tristess i total tystnad.",
+            outcome: "Slemmet och Edmund sjunger duell i tio minuter. Kolven exploderar. Edmund är nu täckt av slem. -10 Laboratoriesäkerhet.",
+            correct: false,
           },
         ],
       },
@@ -490,14 +511,17 @@ export const ROOM_DEFINITIONS = Object.freeze({
           {
             label: "Beräkna brons bärighet med vetenskaplig ignorans av magin",
             outcome: "Edmund mäter spännet, drar bärfaktor och kliver på som om broar alltid lydde stålnormer. Bron stelnar av respekt.",
+            correct: true,
           },
           {
             label: "Blunda och räkna A-B-C i metodisk ordning",
-            outcome: "Edmund räknar högt med stängda ögon. Bron hålls ihop av hans totala avsaknad av fantasi.",
+            outcome: "Edmund blundar. Bron tolkar detta som att han tror på den och börjar vibrera entusiastiskt. Edmund faller i. -10 Torrhet.",
+            correct: false,
           },
           {
             label: "Hävda formellt att bron saknar godkänt bygglov",
-            outcome: "Edmund citerar paragraferna. Bron stelnar av juridisk rädsla för tillsynsprocessen.",
+            outcome: "Bron uppfattar juridisk retorik som provokation och kollapsas demonstrativt. Edmund hänger i kanten. -10 Byggnadsteknik.",
+            correct: false,
           },
         ],
       },
@@ -541,14 +565,17 @@ export const ROOM_DEFINITIONS = Object.freeze({
           {
             label: "Slå Gregor med läkarväskan och skrik 'MATEMATIKEN LJUGER ALDRIG!'",
             outcome: "Edmund kastar sig fram med väskan. Gregor tappar ett ögonblick sin tentakulära koncentration. Nu är det din tur att anfalla.",
+            correct: true,
           },
           {
             label: "Rita korrektionsbeviset på väggen med krita",
-            outcome: "Edmund skissar bevisföringen metodiskt. Gregor fixeras vid felet och stirrar bort, vilket ger Edmund chansen att handla.",
+            outcome: "Gregor äter kritan. Han ser belåten ut. Edmund har nu inga skrivredskap kvar. -10 Matematisk auktoritet.",
+            correct: false,
           },
           {
             label: "Räkna Gregors tentakler högt med klinisk röst",
-            outcome: "Edmund räknar: 'Ett... två... tre...' Gregors huvud börjar värka efter tentakel sjutton. Nu kan du handla.",
+            outcome: "Edmund räknar till sju. Gregor skickar fram tentakel åtta direkt in i Edmunds räknebok. -10 Metodologi.",
+            correct: false,
           },
         ],
       },
