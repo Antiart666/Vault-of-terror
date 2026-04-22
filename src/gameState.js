@@ -11,6 +11,7 @@ export class GameState {
         {
           observed: false,
           taskCompleted: false,
+          obstacleCleared: false,
           dialogueStep: 0,
           seenChoices: [],
           door_unlocked: false,
@@ -57,6 +58,16 @@ export class GameState {
 
   completeRoomTask(roomId = this.currentRoomId) {
     return this.observeRoom(roomId);
+  }
+
+  clearRoomObstacle(roomId = this.currentRoomId) {
+    const flags = this.getRoomFlags(roomId);
+    flags.obstacleCleared = true;
+    return flags;
+  }
+
+  isObstacleCleared(roomId = this.currentRoomId) {
+    return this.getRoomFlags(roomId).obstacleCleared;
   }
 
   getDialogueStep(roomId = this.currentRoomId) {

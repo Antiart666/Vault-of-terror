@@ -532,6 +532,12 @@ export class VaultStoryScene extends Phaser.Scene {
   }
 
   openCinematicChoiceScene(room) {
+    const obstacle = room.obstacle ?? null;
+    if (obstacle && !this.gameState.isObstacleCleared(room.id)) {
+      this.openObstacleScene(room, obstacle, () => this.openCinematicChoiceScene(room));
+      return;
+    }
+
     const choices = buildCinematicChoices(room).map((choice) => ({
       label: choice.label,
       onSelect: () => {
@@ -568,6 +574,12 @@ export class VaultStoryScene extends Phaser.Scene {
   }
 
   openTaskChoiceScene(room, roomTask) {
+    const obstacle = roomTask.obstacle ?? null;
+    if (obstacle && !this.gameState.isObstacleCleared(room.id)) {
+      this.openObstacleScene(room, obstacle, () => this.openTaskChoiceScene(room, roomTask));
+      return;
+    }
+
     const rawChoices = buildRoomChoices(room, roomTask, this.gameState.getCollectedClues());
     const exploreAllChoices = room.id !== "gregor-lair";
     const seenChoices = this.gameState.getSeenChoices(room.id);
@@ -644,6 +656,32 @@ export class VaultStoryScene extends Phaser.Scene {
       hint: exploreAllChoices
         ? `Välj Edmunds nästa felslut. Provade svar: ${seenChoices.length}/${rawChoices.length}.`
       : "Välj Edmunds nästa felslut.",
+    });
+  }
+
+  openObstacleScene(room, obstacle, onCleared) {
+    const choices = obstacle.options.map((option) => ({
+      label: option.label,
+      onSelect: () => {
+        this.showStoryOutcome({
+          kicker: obstacle.title,
+          title: "Edmund Graves",
+          body: `${option.outcome}\n\n— ${obstacle.countessReaction}`,
+          buttonLabel: "Undersök vidare",
+          onContinue: () => {
+            this.gameState.clearRoomObstacle(room.id);
+            onCleared();
+          },
+        });
+      },
+    }));
+
+    this.showStoryChoices({
+      kicker: room.title,
+      title: obstacle.title,
+      body: obstacle.description,
+      choices,
+      hint: "Välj Edmunds rationella lösning på det irrationella problemet.",
     });
   }
 

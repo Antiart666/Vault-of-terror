@@ -135,6 +135,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       path: "./assets/backgrounds/road.to.castle.png",
     },
     actors: [],
+    obstacle: {
+      id: "flying-fish",
+      title: "Det Flygande Hindret",
+      description: "En alg-täckt flygfisk svimmar framför vagnen och kräver pass. Edmund stirrar på den med professionell avsmak.",
+      countessReaction: "Att se en doktor debattera med en makrill är precis den nivå av drama jag förväntat mig av denna undersökning.",
+      options: [
+        {
+          label: "Förklara att fiskar saknar lungor för gränspolishandlingar",
+          outcome: "Edmund håller ett poänglöst föredrag om andningsbiologi. Fisken dör av tristess och ger upp hindret av ren leda.",
+        },
+        {
+          label: "Visa läkarlegitimation som officiellt dokument",
+          outcome: "Fisken inspekterar legitimationen med sina döda ögon. Den verkar vagt godkänd av det officiella formatet och driver bort.",
+        },
+        {
+          label: "Kasta ett kex med vetenskaplig precision",
+          outcome: "Kexet landar exakt tre centimeter framför fisken. Den nappar. Edmund noterar: 'Beteendet konsekvent med ryggradsdjurens triangulära stimulusrespons.'",
+        },
+      ],
+    },
     welcomeOverlay: {
       title: "Road to the Castle",
       message: "Dimman luktar som en fiskmarknad i en bastu. Edmund putsar sina glasögon så hårt att de gnisslar.",
@@ -155,6 +175,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       path: "./assets/backgrounds/castle.courtyard.jpg",
     },
     actors: [],
+    obstacle: {
+      id: "depressed-gargoyle",
+      title: "Den Deprimerade Vaktstyrkan",
+      description: "En bedrövlig stensymbol sitter framför porten och vägrar röra på sig. Den ser ut att lida av existentiell ångest av det värsta tänkbara stensortens.",
+      countessReaction: "Descartes skulle vrida sig i sin grav om han såg vilka argument du använder för att mobba en stenskulptur under ordinarie arbetstid.",
+      options: [
+        {
+          label: "Nyp dig själv som empiriskt bevis på mänsklig existens",
+          outcome: "Edmund nypas. 'Cogito ergo sum!' ropar han. Statyn öppnar porten för att slippa lyssna på mer filosofi.",
+        },
+        {
+          label: "Citera Descartes direkt in i stenansiktet",
+          outcome: "Edmund citerar Meditationerna punkt för punkt. Statyn ger upp principiellt och öppnar porten för att slippa en andra deduktion.",
+        },
+        {
+          label: "Mät statyns vinklar med klinisk precision",
+          outcome: "Edmund drar fram vinkelmätaren. Statyn bli så förvirrad av den vetenskapliga processen att dess vilja att blockera vägen kollapsar strukturellt.",
+        },
+      ],
+    },
     welcomeOverlay: {
       title: "Castle Courtyard",
       message: "Slottsgården är tom, bortsett från statyer som ser ut att lida av extremt dåligt samvete.",
@@ -182,6 +222,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       id: "speak-with-gregor",
       prompt: "[E] Tala med Gregor under ljuskronan",
       scenePrompt: "Gregor öppnar dörren. Han ser ut som en begravningsentreprenör som precis blivit överkörd av sin egen vagn.",
+      obstacle: {
+        id: "screaming-mirror",
+        title: "Spegeln som Hatar Din Outfit",
+        description: "Hallens enorma spegel vägrar visa Edmund korrekt. Den skriker om hans klädval och kräver en förklaring.",
+        countessReaction: "Sju års olycka är ingenting jämfört med att lyssna på din röst i fem minuter. Spegeln har mitt fulla stöd.",
+        options: [
+          {
+            label: "Håll ett föredrag om ljusbrytningens fysik",
+            outcome: "Edmund analyserar reflexvinklar och dispersionsindex tills spegeln spricker av intellektuell utmattning.",
+          },
+          {
+            label: "Täck över den med rökrocken på ett kliniskt vis",
+            outcome: "Edmund lyfter rökrocken och lägger den metodiskt över spegeln. 'Synen eliminerad, problemet löst', antecknar han.",
+          },
+          {
+            label: "Skäll ut den för brist på myndighetsbeslut",
+            outcome: "Edmund kräver spegelns tillståndshandlingar. Den spricker av förakt, men vägen är fri.",
+          },
+        ],
+      },
       point: { x: 206, y: 136 },
       color: 0xc5a86a,
       dialogue: [
@@ -224,6 +284,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       id: "inspect-abandoned-feast",
       prompt: "[E] Inspektera den overgivna serveringen",
       scenePrompt: "Bordet är dukat. Det luktar som om en bläckfisk har dött i en kastrull med vitlök.",
+      obstacle: {
+        id: "knotty-fork",
+        title: "Gaffeln i Strejk",
+        description: "Bordsgaffeln har knutit sig i ett demonstrativt vrångknut. Den vägrar rätas ut och gaffeln-unionen verkar vara helt på hennes sida.",
+        countessReaction: "Att se dig äta ärtor med en medicinsk påle är en visuell tragedi som jag dessvärre inte kan oskådliggjord.",
+        options: [
+          {
+            label: "Räta ut den med kirurgisk tång och medicinsk auktoritet",
+            outcome: "Edmund applicerar tången precist. Gaffeln rätar ut sig med ett knarrande ljud av kapitulation.",
+          },
+          {
+            label: "Använd pålen som nödimproviserad ätpinne",
+            outcome: "Edmund kastar upp näsan och äter med pålen som om det vore ett aktivt metodval snarare än desperation.",
+          },
+          {
+            label: "Förklara att metall saknar fackliga rättigheter",
+            outcome: "Edmund håller ett juridiskt korrigerat föredrag om metallens civilrättsliga status. Gaffeln rätar ut sig av ren rädsla för en fortsättning.",
+          },
+        ],
+      },
       point: { x: 152, y: 110 },
       color: 0xd09a61,
       clueId: "brine",
@@ -253,6 +333,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       id: "find-nocturne-ledger",
       prompt: "[E] Granska familjen Nocturnes liggare",
       scenePrompt: "Biblioteket är fullt av böcker inbundna i något som ser ut som hud, men Edmund insisterar på att det är billigt grisskinn.",
+      obstacle: {
+        id: "moving-shelves",
+        title: "Arkivet Med Egna Åsikter",
+        description: "Bokhyllorna har vandrat och kräver att bli alfabetiserade efter doft. Edmund ser in i eländet och andas djupt.",
+        countessReaction: "Du har lyckats med det genuint omöjliga: att tråka ut döda träd. Det kräver en speciell form av ihärdighet.",
+        options: [
+          {
+            label: "Kategorisera böckerna metodiskt efter mögelhalt",
+            outcome: "Edmund börjar med grad 1 (lätt fukt) och arbetar upp till grad 5 (aktivt levande). Hyllan erkänner systemet.",
+          },
+          {
+            label: "Vägra röra dem tills de följer Deweys decimalsystem",
+            outcome: "Edmund sätter sig i stolen och väntar med armarna i kors. Hyllan kapitulerar efter tolv minuter.",
+          },
+          {
+            label: "Läs anatomibok högt i allt för högt tempo",
+            outcome: "Edmunds monotona uppläsning av kapitel 4 om mjältens struktur sänder biblioteket i ett djupt, mekaniskt dvala.",
+          },
+        ],
+      },
       point: { x: 160, y: 100 },
       color: 0xb5b06f,
       clueId: "ledger",
@@ -282,6 +382,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       id: "inspect-portrait-plaque",
       prompt: "[E] Las plaketten under det spruckna portrattet",
       scenePrompt: "Porträtten följer Edmund med blicken. Vissa av dem har för många fingrar och för lite ansikte.",
+      obstacle: {
+        id: "gilled-count",
+        title: "Greven Med Gälar",
+        description: "Ett porträtt av en greve med mäktiga gälar kräver att Edmund förklarar varför han bär byxor. Det verkar genuint fascinerat av det hela.",
+        countessReaction: "Det krävs en alldeles speciell man för att stå och föreleda för en oljemålning om modern textilindustri. Du är den mannen.",
+        options: [
+          {
+            label: "Förklara byxornas evolutionära fördelar i lera",
+            outcome: "Edmund håller ett föredrag om textiliens roll i mänsklighetens överlevnad. Greven blir förvirrad och drar in sina tentakler.",
+          },
+          {
+            label: "Hävda att byxor är en social konstruktion sedan länge",
+            outcome: "Edmund gestikulerar mot trouserna och talar om konventioner och kapital. Greven verkar djupt förbryllad och ger Edmund passagetillstånd.",
+          },
+          {
+            label: "Demonstrera byxfabrikens trådtäthet som bevis",
+            outcome: "Edmund zoomar in på trådarna med luppen och citerar fibersspecifikationer. Porträttgreven drar sig tillbaka i ren informatörsfrustration.",
+          },
+        ],
+      },
       point: { x: 144, y: 98 },
       color: 0xb88a6b,
       clueId: "heraldry",
@@ -311,6 +431,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       id: "stabilize-retort",
       prompt: "[E] Stabiliserar den skakande retorten",
       scenePrompt: "Laboratoriet innehåller retorter fyllda med slem som pulserar i takt med Edmunds hjärtslag.",
+      obstacle: {
+        id: "singing-flask",
+        title: "Kolven Som Sjunger Sorgsånger",
+        description: "En kolv med turkost slem sjunger sorgliga visor om havet och vägrar samarbeta. Sångtexten är tektonisk och djupt deprimerande.",
+        countessReaction: "Din röst är tydligen mer frätande än vad som helst i mina förråd. Det är nästan imponerande, på ett kemiskt sätt.",
+        options: [
+          {
+            label: "Testa innehållet med lackmuspapper och noter",
+            outcome: "Edmund håller lackmuspapper mot kolven och dikterar observationer. Slemmet slutar sjunga och accepterar sin plats i vetenskapen.",
+          },
+          {
+            label: "Hota med rengöringsmedel och skarp röst",
+            outcome: "Edmund lyfter flaskan med Domestos och räknar till tre. Slemmet tystnar omedelbart och sluter sig av självbevarelsedrift.",
+          },
+          {
+            label: "Sjung om brittisk skattelagstiftning i svar",
+            outcome: "Edmund sjunger paragraf 12b av 1891 års stämpelskattlag. Slemmet dör av tristess i total tystnad.",
+          },
+        ],
+      },
       point: { x: 156, y: 102 },
       color: 0x80b59f,
       clueId: "solvent",
@@ -341,6 +481,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       id: "trace-whisper-echo",
       prompt: "[E] Folj viskningarnas eko mellan nischerna",
       scenePrompt: "I mörkret viskar rösterna namn som Edmund vägrar stava till. Han drar fram sitt salt som om det vore en skarpladdad pistol.",
+      obstacle: {
+        id: "probability-bridge",
+        title: "Bron Av Sannolikhet",
+        description: "Bron rasar om man tror för starkt på den. Varje övertygelse lägger för mycket vikt på fundamenten av osäkerhet.",
+        countessReaction: "Du korsar en bro av ren dårskap och ser ändå ut som en skattetjänsteman på väg till ett möte han inte ville ha.",
+        options: [
+          {
+            label: "Beräkna brons bärighet med vetenskaplig ignorans av magin",
+            outcome: "Edmund mäter spännet, drar bärfaktor och kliver på som om broar alltid lydde stålnormer. Bron stelnar av respekt.",
+          },
+          {
+            label: "Blunda och räkna A-B-C i metodisk ordning",
+            outcome: "Edmund räknar högt med stängda ögon. Bron hålls ihop av hans totala avsaknad av fantasi.",
+          },
+          {
+            label: "Hävda formellt att bron saknar godkänt bygglov",
+            outcome: "Edmund citerar paragraferna. Bron stelnar av juridisk rädsla för tillsynsprocessen.",
+          },
+        ],
+      },
       point: { x: 140, y: 110 },
       color: 0x6ea8a8,
       clueId: "name",
@@ -372,6 +532,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
       prompt: "[E] Konfrontera Gregor i hans lya",
       sceneTitle: "Kamp Pa Liv Och Dod",
       scenePrompt: "Gregor kastar av sig rökrocken. Tentakler väller fram. Edmund står kvar och ser på med blicken hos en man som precis fått fel växel tillbaka på apoteket.",
+      obstacle: {
+        id: "math-lesson",
+        title: "Gregors Matematiklektion",
+        description: "Gregor hävdar med tentakulär säkerhet att 1+1=3 och kräver att Edmund accepterar det som grundpremiss för striden.",
+        countessReaction: "Aritmetik framför överlevnad. Det är nästan beundransvärt. Nästan, men inte riktigt – det är fortfarande mest bara tröttsamt.",
+        options: [
+          {
+            label: "Slå Gregor med läkarväskan och skrik 'MATEMATIKEN LJUGER ALDRIG!'",
+            outcome: "Edmund kastar sig fram med väskan. Gregor tappar ett ögonblick sin tentakulära koncentration. Nu är det din tur att anfalla.",
+          },
+          {
+            label: "Rita korrektionsbeviset på väggen med krita",
+            outcome: "Edmund skissar bevisföringen metodiskt. Gregor fixeras vid felet och stirrar bort, vilket ger Edmund chansen att handla.",
+          },
+          {
+            label: "Räkna Gregors tentakler högt med klinisk röst",
+            outcome: "Edmund räknar: 'Ett... två... tre...' Gregors huvud börjar värka efter tentakel sjutton. Nu kan du handla.",
+          },
+        ],
+      },
       point: { x: 190, y: 132 },
       color: 0xb85c5c,
       completionText: "Loggbok: Gregor kollapsar när eld och salt reducerar hela mardrömmen till något nästan kemiskt. Jag överlever, vilket är mer än vad min världsbild lyckas med.",
