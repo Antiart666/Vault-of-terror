@@ -79,7 +79,7 @@ export const ROOM_SEQUENCE = Object.freeze(STORY_LEVELS.flatMap((level) => level
 export const ROOM_DEFINITIONS = Object.freeze({
   "countess-intro": {
     id: "countess-intro",
-    title: "Countess Nocturne",
+    title: "Countess Intro",
     type: "cinematic",
     levelId: "level-1",
     background: {
@@ -137,7 +137,7 @@ export const ROOM_DEFINITIONS = Object.freeze({
     actors: [],
     obstacle: {
       id: "flying-fish",
-      title: "Det Flygande Hindret",
+      title: "Flying Fish",
       description: "En alg-täckt flygfisk svimmar framför vagnen och kräver pass. Edmund stirrar på den med professionell avsmak.",
       countessReaction: "Att se en doktor debattera med en makrill är precis den nivå av drama jag förväntat mig av denna undersökning.",
       options: [
@@ -147,13 +147,13 @@ export const ROOM_DEFINITIONS = Object.freeze({
           correct: true,
         },
         {
-          label: "Visa läkarlegitimation som officiellt dokument",
-          outcome: "Fisken inspekterar legitimationen, bits i den och spärrar vägen dubbelt så trotsigt. -10 Värdighet.",
+          label: "Erbjud ett blodsoffer i form av en snigel",
+          outcome: "Fisken stirrar förnärmat på snigeln och kräver ännu striktare passkontroll. -20 ReasonPoints.",
           correct: false,
         },
         {
-          label: "Kasta ett kex med vetenskaplig precision",
-          outcome: "Kexet landar tre centimeter från fisken. Den nappar kexet men spärrar sedan vägen dubbelt så trotsigt. -10 Logik.",
+          label: "Försök fånga fisken med ett magiskt nät",
+          outcome: "Nätet fastnar i vagnen, i dimman och i Edmunds självrespekt. Fisken vägrar flytta sig. -20 ReasonPoints.",
           correct: false,
         },
       ],
@@ -180,23 +180,23 @@ export const ROOM_DEFINITIONS = Object.freeze({
     actors: [],
     obstacle: {
       id: "depressed-gargoyle",
-      title: "Den Deprimerade Vaktstyrkan",
+      title: "Depressed Gargoyle",
       description: "En bedrövlig stensymbol sitter framför porten och vägrar röra på sig. Den ser ut att lida av existentiell ångest av det värsta tänkbara stensortens.",
       countessReaction: "Descartes skulle vrida sig i sin grav om han såg vilka argument du använder för att mobba en stenskulptur under ordinarie arbetstid.",
       options: [
         {
-          label: "Nyp dig själv som empiriskt bevis på mänsklig existens",
-          outcome: "Edmund nypas upprepade gånger med allt mer desperation. Statyn verkar road och rör sig inte. -10 Kroppslig integritet.",
-          correct: false,
-        },
-        {
-          label: "Citera Descartes direkt in i stenansiktet",
-          outcome: "Edmund citerar Meditationerna punkt för punkt. Statyn ger upp principiellt och öppnar porten för att slippa en andra deduktion.",
+          label: "Mät gargoylens vinklar med linjal för att bevisa att den är arkitektoniskt osannolik",
+          outcome: "Edmund drar fram linjalen och påvisar tre geometriska självmotsägelser. Gargoylen öppnar porten av ren yrkesmässig skam.",
           correct: true,
         },
         {
-          label: "Mät statyns vinklar med klinisk precision",
-          outcome: "Edmund drar fram vinkelmätaren. Statyn böjer sig mot honom och välter hela instrumentet. -10 Precision.",
+          label: "Skvätt heligt vatten på gargoylen",
+          outcome: "Vattnet rinner av stenen utan effekt. Gargoylen ser uttråkad ut och låser porten hårdare. -20 ReasonPoints.",
+          correct: false,
+        },
+        {
+          label: "Sjung en psalm om existens",
+          outcome: "Psalmens tredje vers får gargoylen att gäspa, men inte att öppna. Edmund tappar både ton och tålamod. -20 ReasonPoints.",
           correct: false,
         },
       ],
@@ -230,8 +230,8 @@ export const ROOM_DEFINITIONS = Object.freeze({
       scenePrompt: "Gregor öppnar dörren. Han ser ut som en begravningsentreprenör som precis blivit överkörd av sin egen vagn.",
       obstacle: {
         id: "screaming-mirror",
-        title: "Spegeln som Hatar Din Outfit",
-        description: "Hallens enorma spegel vägrar visa Edmund korrekt. Den skriker om hans klädval och kräver en förklaring.",
+        title: "Screaming Mirror",
+        description: "Hallens enorma spegel vägrar visa Edmund korrekt. Den skriker om hans klädval medan Gregor suckar djupt och håller för öronen.",
         countessReaction: "Sju års olycka är ingenting jämfört med att lyssna på din röst i fem minuter. Spegeln har mitt fulla stöd.",
         options: [
           {
@@ -240,13 +240,13 @@ export const ROOM_DEFINITIONS = Object.freeze({
             correct: true,
           },
           {
-            label: "Täck över den med rökrocken på ett kliniskt vis",
-            outcome: "Spegeln kastar tillbaka rökrocken med avsmak och skriker ännu högre om Edmunds knappar. -10 Tilltro.",
+            label: "Utför en latinsk exorcism på glaset",
+            outcome: "Latinet studsar tillbaka som dålig akustik. Spegeln förolämpar Edmunds uttal i tre oktaver. -20 ReasonPoints.",
             correct: false,
           },
           {
-            label: "Skäll ut den för brist på myndighetsbeslut",
-            outcome: "Spegeln skrattar åt myndighetsskället och förstärker sin estetiska kritik med en bild Edmund aldrig glömmer. -10 Självbild.",
+            label: "Täck ansiktet och be om förlåtelse",
+            outcome: "Spegeln tolkar ursäkten som erkännande och skriker dubbelt så högt om slipsens moral. -20 ReasonPoints.",
             correct: false,
           },
         ],
@@ -288,30 +288,31 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     actors: [
       { id: "dr-edmund-graves", x: 36, y: 140, displayHeight: 58 },
+      { id: "gregor", x: 214, y: 142, controller: "ambient", defaultFacing: "west", displayHeight: 66 },
     ],
     task: {
       id: "inspect-abandoned-feast",
       prompt: "[E] Inspektera den overgivna serveringen",
-      scenePrompt: "Bordet är dukat. Det luktar som om en bläckfisk har dött i en kastrull med vitlök.",
+      scenePrompt: "Bordet är dukat. Det luktar som om en bläckfisk har dött i en kastrull med vitlök. Gregor sitter vid bordet och försöker förtvivlat peta i en soppa som ser ut att andas.",
       obstacle: {
         id: "knotty-fork",
-        title: "Gaffeln i Strejk",
-        description: "Bordsgaffeln har knutit sig i ett demonstrativt vrångknut. Den vägrar rätas ut och gaffeln-unionen verkar vara helt på hennes sida.",
+        title: "Knotty Fork",
+        description: "Bordsgaffeln har knutit sig i ett demonstrativt vrångknut. Gregor ser trött på medan besticken organiserar sig mot förnuftet.",
         countessReaction: "Att se dig äta ärtor med en medicinsk påle är en visuell tragedi som jag dessvärre inte kan oskådliggjord.",
         options: [
           {
-            label: "Räta ut den med kirurgisk tång och medicinsk auktoritet",
-            outcome: "Edmund applicerar tången precist. Gaffeln rätar ut sig med ett knarrande ljud av kapitulation.",
+            label: "Förklara för gaffeln att metall inte har fackliga rättigheter",
+            outcome: "Edmund håller ett torrt arbetsrättsligt föredrag. Gaffeln rätar ut sig av rädsla för nästa paragraf.",
             correct: true,
           },
           {
-            label: "Använd pålen som nödimproviserad ätpinne",
-            outcome: "Pålen fastnar i duken. Bordet välter. Gaffeln knutar sig ännu hårdare i protest. -10 Bordsmanér.",
+            label: "Försök välsigna gaffeln med en silverpilsner",
+            outcome: "Gaffeln fräser till, snurrar ett varv och knyter sig hårdare än tidigare. -20 ReasonPoints.",
             correct: false,
           },
           {
-            label: "Förklara att metall saknar fackliga rättigheter",
-            outcome: "Gaffeln knycker åt sig Edmunds anteckningsbok och viker ihop den demonstrativt. -10 Juridisk auktoritet.",
+            label: "Be en bön för gaffelns själ",
+            outcome: "Bönen avbryts av ett metalliskt hostljud. Gaffeln vägrar fortsatt samarbete. -20 ReasonPoints.",
             correct: false,
           },
         ],
@@ -323,7 +324,7 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     walkBounds: { left: 20, right: 258, top: 94, bottom: 144 },
     exitPoint: { x: 258, y: 136 },
-    entryText: "Tallrikar och glas står framdukade som om middagen avbrutits av panik med god bordsskick.",
+    entryText: "Tallrikar och glas står framdukade som om middagen avbrutits av panik med god bordsskick. Gregor försöker agera värd trots att både soppan och kvällen aktivt motsätter sig det.",
     exitPrompt: "[E] Fortsätt mot biblioteket och dess uppblåsta självförtroende",
     lockedDoorText: "Matsalen ligger kvar som ett dåligt minne. Edmund vill först skriva ned något torrt och värdigt innan han går vidare.",
     rationalization: "Loggbok: Skramlet från bordet orsakas av drag, sten som satt sig och serveringskärl som tydligen också vill vara dramatiska. Inget av detta behöver huggtänder.",
@@ -340,30 +341,31 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     actors: [
       { id: "dr-edmund-graves", x: 34, y: 140, displayHeight: 62 },
+      { id: "gregor", x: 220, y: 142, controller: "ambient", defaultFacing: "west", displayHeight: 66 },
     ],
     task: {
       id: "find-nocturne-ledger",
       prompt: "[E] Granska familjen Nocturnes liggare",
-      scenePrompt: "Biblioteket är fullt av böcker inbundna i något som ser ut som hud, men Edmund insisterar på att det är billigt grisskinn.",
+      scenePrompt: "Biblioteket är fullt av böcker inbundna i något som ser ut som hud, men Edmund insisterar på att det är billigt grisskinn. Gregor står bredvid med ett ljus och mumlar att hyllorna letar efter en kokbok för mänskliga själar.",
       obstacle: {
         id: "moving-shelves",
-        title: "Arkivet Med Egna Åsikter",
-        description: "Bokhyllorna har vandrat och kräver att bli alfabetiserade efter doft. Edmund ser in i eländet och andas djupt.",
+        title: "Moving Shelves",
+        description: "Bokhyllorna har vandrat och kräver att bli alfabetiserade efter doft. Gregor mumlar: 'De letar efter en kokbok för mänskliga själar, ignorera dem.'",
         countessReaction: "Du har lyckats med det genuint omöjliga: att tråka ut döda träd. Det kräver en speciell form av ihärdighet.",
         options: [
           {
-            label: "Kategorisera böckerna metodiskt efter mögelhalt",
-            outcome: "Böckerna accepterar inte mögel som primärt attribut och vandrar demonstrativt om i protest. -10 Arkivkompetens.",
-            correct: false,
-          },
-          {
-            label: "Vägra röra dem tills de följer Deweys decimalsystem",
-            outcome: "Edmund sätter sig i stolen och väntar med armarna i kors. Hyllan kapitulerar efter tolv minuter.",
+            label: "Läs anatomibok högt i allt för högt tempo",
+            outcome: "Edmund läser om matsmältningssystemet tills hela biblioteket somnar av klinisk leda. Hyllorna stannar.",
             correct: true,
           },
           {
-            label: "Läs anatomibok högt i allt för högt tempo",
-            outcome: "Böckerna flyger i väggarna av irritation och parar samman sig till ett nytt vredgat klot. Edmund jagas ut. -10 Läskunnighet.",
+            label: "Använd en sökformel för att hitta rätt bok",
+            outcome: "Formeln hittar bara fler formler. Hyllorna börjar flytta sig snabbare av irritation. -20 ReasonPoints.",
+            correct: false,
+          },
+          {
+            label: "Offra ett bokmärke till bibliotekets ande",
+            outcome: "Bokmärket försvinner dramatiskt och återkommer som konfetti. Hyllorna vägrar stillna. -20 ReasonPoints.",
             correct: false,
           },
         ],
@@ -375,7 +377,7 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     walkBounds: { left: 18, right: 258, top: 94, bottom: 144 },
     exitPoint: { x: 258, y: 136 },
-    entryText: "Bibliotekets hyllor andas damm, fernissa och havsdoft. Edmund letar fortfarande efter vampyrbevis i ett rum som uppenbart hellre diskuterar kosmisk undergång.",
+    entryText: "Bibliotekets hyllor andas damm, fernissa och havsdoft. Gregor håller ett ljus med den uppgivna hållning som bara långvarig familjetjänst kan ge.",
     exitPrompt: "[E] Gå vidare till galleriet och dess oönskade ögonkontakt",
     lockedDoorText: "Sidorna prasslar utan vind. Edmund vägrar låta sig skrämmas av litteratur innan han först hunnit förolämpa den i skrift.",
     rationalization: "Loggbok: Böcker som prasslar utan hjälp beror sannolikt på gnagare, dålig luftcirkulation eller ett bibliotek som vägrar förstå sin roll i naturvetenskapen.",
@@ -392,30 +394,31 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     actors: [
       { id: "dr-edmund-graves", x: 34, y: 140, displayHeight: 60 },
+      { id: "gregor", x: 220, y: 142, controller: "ambient", defaultFacing: "west", displayHeight: 66 },
     ],
     task: {
       id: "inspect-portrait-plaque",
       prompt: "[E] Las plaketten under det spruckna portrattet",
-      scenePrompt: "Porträtten följer Edmund med blicken. Vissa av dem har för många fingrar och för lite ansikte.",
+      scenePrompt: "Porträtten följer Edmund med blicken. Vissa av dem har för många fingrar och för lite ansikte. Gregor krymper bredvid och försöker undvika ögonkontakt med sina förfäder.",
       obstacle: {
         id: "gilled-count",
-        title: "Greven Med Gälar",
-        description: "Ett porträtt av en greve med mäktiga gälar kräver att Edmund förklarar varför han bär byxor. Det verkar genuint fascinerat av det hela.",
+        title: "The Gilled Count",
+        description: "Ett porträtt av en greve med mäktiga gälar kräver att Edmund förklarar varför han bär byxor. Gregor viskar: 'Säg inget om sömmarna, han är känslig.'",
         countessReaction: "Det krävs en alldeles speciell man för att stå och föreleda för en oljemålning om modern textilindustri. Du är den mannen.",
         options: [
           {
-            label: "Förklara byxornas evolutionära fördelar i lera",
-            outcome: "Edmund håller ett föredrag om textiliens roll i mänsklighetens överlevnad. Greven blir förvirrad och drar in sina tentakler.",
+            label: "Visa upp tygets trådtäthet och hävda att byxorna är pansar mot dålig smak",
+            outcome: "Edmund demonstrerar sömmarnas densitet med kirurgisk noggrannhet. Porträttet blir tyst av textilteknisk övermakt.",
             correct: true,
           },
           {
-            label: "Hävda att byxor är en social konstruktion sedan länge",
-            outcome: "Greven tar detta som ett medgivande och kräver att Edmund tar av sig byxorna som gest av solidaritet. -10 Värdighet.",
+            label: "Gör korstecknet mot tavlan",
+            outcome: "Porträttet rullar med ögonen och himlar med gälarna. Korridoren förblir blockerad. -20 ReasonPoints.",
             correct: false,
           },
           {
-            label: "Demonstrera byxfabrikens trådtäthet som bevis",
-            outcome: "Edmund river en söm för att visa trådarna. Byxorna börjar lossna. Greven skrattar med hela gobelängen. -10 Självkänsla.",
+            label: "Ge tavlan en flaska blod som muta",
+            outcome: "Flaskan sugs in i duken och spotta ut korkad tillbaka i pannan på Edmund. -20 ReasonPoints.",
             correct: false,
           },
         ],
@@ -427,7 +430,7 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     walkBounds: { left: 18, right: 258, top: 94, bottom: 144 },
     exitPoint: { x: 258, y: 136 },
-    entryText: "Porträtten i galleriet står så stilla att varje blick känns nytillverkad och personligt oförskämd.",
+    entryText: "Porträtten i galleriet står så stilla att varje blick känns nytillverkad och personligt oförskämd. Gregor ser skamsen ut på ett sätt som antyder släktskap.",
     exitPrompt: "[E] Fortsätt till laboratoriet och dess kemiska vanheder",
     lockedDoorText: "Korridoren verkar längre än den nyss var. Edmund noterar detta som ett geometriskt haveri innan han går vidare.",
     rationalization: "Loggbok: Att porträtten verkar följa mig med blicken beror på fernissa, fladdrande ljus och min växande irritation. Jag tänker inte bli överlistad av oljefärg.",
@@ -444,30 +447,31 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     actors: [
       { id: "dr-edmund-graves", x: 34, y: 140, displayHeight: 60 },
+      { id: "gregor", x: 220, y: 142, controller: "ambient", defaultFacing: "west", displayHeight: 66 },
     ],
     task: {
       id: "stabilize-retort",
       prompt: "[E] Stabiliserar den skakande retorten",
-      scenePrompt: "Laboratoriet innehåller retorter fyllda med slem som pulserar i takt med Edmunds hjärtslag.",
+      scenePrompt: "Laboratoriet innehåller retorter fyllda med slem som pulserar i takt med Edmunds hjärtslag. Gregor står intill och ser sjukligt van ut, som om detta vore en vanlig tisdag.",
       obstacle: {
         id: "singing-flask",
-        title: "Kolven Som Sjunger Sorgsånger",
-        description: "En kolv med turkost slem sjunger sorgliga visor om havet och vägrar samarbeta. Sångtexten är tektonisk och djupt deprimerande.",
+        title: "Singing Flask",
+        description: "En kolv med turkost slem sjunger sorgliga visor om havet och vägrar samarbeta. Gregor snyftar i takt till musiken och ser redan trött på nästa vers.",
         countessReaction: "Din röst är tydligen mer frätande än vad som helst i mina förråd. Det är nästan imponerande, på ett kemiskt sätt.",
         options: [
           {
-            label: "Testa innehållet med lackmuspapper och noter",
-            outcome: "Edmund håller lackmuspapper mot kolven och dikterar observationer. Slemmet slutar sjunga och accepterar sin plats i vetenskapen.",
+            label: "Sjung en duett om brittisk skattelagstiftning",
+            outcome: "Edmund matchar kolvens melankoli med paragrafsång. Slemmet tappar rytmen och lämnar passagen fri.",
             correct: true,
           },
           {
-            label: "Hota med rengöringsmedel och skarp röst",
-            outcome: "Slemmet uppfattar hotet som utmaning och sjunger ännu sorligare. Edmund tappar hörseln i vänster öra. -10 Hörsel.",
+            label: "Kasta heligt salt i kolven",
+            outcome: "Saltet gör slemmet ännu mer harmoniskt och väggarna börjar sjunga stämmor. -20 ReasonPoints.",
             correct: false,
           },
           {
-            label: "Sjung om brittisk skattelagstiftning i svar",
-            outcome: "Slemmet och Edmund sjunger duell i tio minuter. Kolven exploderar. Edmund är nu täckt av slem. -10 Laboratoriesäkerhet.",
+            label: "Håll en seans för slemmet",
+            outcome: "Seansen framkallar tre nya refränger och noll framsteg. Kolven blockerar vägen lika hårt. -20 ReasonPoints.",
             correct: false,
           },
         ],
@@ -479,7 +483,7 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     walkBounds: { left: 18, right: 258, top: 94, bottom: 144 },
     exitPoint: { x: 258, y: 136 },
-    entryText: "Kolvar och retorter pulserar i dunklet som om laboratoriet själv försökte låtsas vara vid liv.",
+    entryText: "Kolvar och retorter pulserar i dunklet som om laboratoriet själv försökte låtsas vara vid liv. Gregor ser blekare ut än glaset.",
     exitPrompt: "[E] Gå ned i katakomberna och gör allt värre",
     lockedDoorText: "En stickande lukt ligger kvar över stenplattorna. Edmund kräver först en anteckning, sedan ett bättre ventilationssystem.",
     rationalization: "Loggbok: Stanken i laboratoriet förklaras bäst av usel ventilation, otvättat glas och en forskningsmoral som borde ha begravts med ägaren.",
@@ -501,26 +505,26 @@ export const ROOM_DEFINITIONS = Object.freeze({
     task: {
       id: "trace-whisper-echo",
       prompt: "[E] Folj viskningarnas eko mellan nischerna",
-      scenePrompt: "I mörkret viskar rösterna namn som Edmund vägrar stava till. Han drar fram sitt salt som om det vore en skarpladdad pistol.",
+      scenePrompt: "I mörkret viskar rösterna namn som Edmund vägrar stava till. Gregor leder vägen med den sorts uppgivenhet som bara kommer av rutin.",
       obstacle: {
         id: "probability-bridge",
-        title: "Bron Av Sannolikhet",
-        description: "Bron rasar om man tror för starkt på den. Varje övertygelse lägger för mycket vikt på fundamenten av osäkerhet.",
+        title: "Bridge of Probability",
+        description: "En bro gjord av sannolikhet svajar över avgrunden. Gregor går över den som om han vore gjord av luft och blir irriterad när Edmund stannar.",
         countessReaction: "Du korsar en bro av ren dårskap och ser ändå ut som en skattetjänsteman på väg till ett möte han inte ville ha.",
         options: [
           {
-            label: "Beräkna brons bärighet med vetenskaplig ignorans av magin",
-            outcome: "Edmund mäter spännet, drar bärfaktor och kliver på som om broar alltid lydde stålnormer. Bron stelnar av respekt.",
+            label: "Hävda att broar utan Newtonska lagar saknar bygglov från kommunen",
+            outcome: "Edmund åberopar kommunala byggnormer med iskall övertygelse. Bron stelnar av byråkratisk skräck.",
             correct: true,
           },
           {
-            label: "Blunda och räkna A-B-C i metodisk ordning",
-            outcome: "Edmund blundar. Bron tolkar detta som att han tror på den och börjar vibrera entusiastiskt. Edmund faller i. -10 Torrhet.",
+            label: "Gå över bron på knä och be",
+            outcome: "Varje knästeg får sannolikheten att fnysa. Bron svajar hotfullt och vägrar stabilisera sig. -20 ReasonPoints.",
             correct: false,
           },
           {
-            label: "Hävda formellt att bron saknar godkänt bygglov",
-            outcome: "Bron uppfattar juridisk retorik som provokation och kollapsas demonstrativt. Edmund hänger i kanten. -10 Byggnadsteknik.",
+            label: "Tro helhjärtat på brons magiska kraft",
+            outcome: "Bron uppskattar tron men inte fysiken och börjar rasa ändå. Edmund backar i panik. -20 ReasonPoints.",
             correct: false,
           },
         ],
@@ -554,12 +558,12 @@ export const ROOM_DEFINITIONS = Object.freeze({
     task: {
       id: "confront-gregor",
       prompt: "[E] Konfrontera Gregor i hans lya",
-      sceneTitle: "Kamp Pa Liv Och Dod",
-      scenePrompt: "Gregor kastar av sig rökrocken. Tentakler väller fram. Edmund står kvar och ser på med blicken hos en man som precis fått fel växel tillbaka på apoteket.",
+      sceneTitle: "Final Transformation",
+      scenePrompt: "Gregor börjar rämna, kastar av sig rökrocken och avslöjar ett tentakelkaos under huden. Edmund ser på med blicken hos en man som just upptäckt ett fel på kvittot.",
       obstacle: {
         id: "math-lesson",
-        title: "Gregors Matematiklektion",
-        description: "Gregor hävdar med tentakulär säkerhet att 1+1=3 och kräver att Edmund accepterar det som grundpremiss för striden.",
+        title: "The Math Lesson",
+        description: "Gregor börjar rämna i avgrundens ljus och hävdar med tentakulär säkerhet att 1+1=3.",
         countessReaction: "Aritmetik framför överlevnad. Det är nästan beundransvärt. Nästan, men inte riktigt – det är fortfarande mest bara tröttsamt.",
         options: [
           {
@@ -568,13 +572,13 @@ export const ROOM_DEFINITIONS = Object.freeze({
             correct: true,
           },
           {
-            label: "Rita korrektionsbeviset på väggen med krita",
-            outcome: "Gregor äter kritan. Han ser belåten ut. Edmund har nu inga skrivredskap kvar. -10 Matematisk auktoritet.",
+            label: "Acceptera den nya matematiken som mörk visdom",
+            outcome: "Gregor ler för första gången i kväll. Edmund känner sitt förnuft lämna kroppen. -20 ReasonPoints.",
             correct: false,
           },
           {
-            label: "Räkna Gregors tentakler högt med klinisk röst",
-            outcome: "Edmund räknar till sju. Gregor skickar fram tentakel åtta direkt in i Edmunds räknebok. -10 Metodologi.",
+            label: "Rita en skyddande cirkel i sanden",
+            outcome: "Cirkeln blir mer oval än skyddande. Gregor kliver över den med förakt. -20 ReasonPoints.",
             correct: false,
           },
         ],
@@ -594,7 +598,7 @@ export const ROOM_DEFINITIONS = Object.freeze({
   },
   "countess-epilogue": {
     id: "countess-epilogue",
-    title: "Countess Nocturne",
+    title: "Epilogue",
     type: "cinematic",
     levelId: "level-8",
     background: {
@@ -603,7 +607,7 @@ export const ROOM_DEFINITIONS = Object.freeze({
     },
     actors: [],
     welcomeOverlay: {
-      title: "Countess Epilogue",
+      title: "Epilogue",
       message: "Countess Nocturne stänger boken med en tung smäll. Dammet yr i kryptans blå sken. Hon ser rakt på dig och ser nästan nöjd ut.",
       prompt: "Välj hur Countess får sista ordet och Edmund förlorar det.",
     },

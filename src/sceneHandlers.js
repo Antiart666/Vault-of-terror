@@ -20,6 +20,7 @@ const storyChoices = document.getElementById("story-choices");
 const storyHint = document.getElementById("story-hint");
 const clueStatus = document.getElementById("clue-status");
 const clueDetail = document.getElementById("clue-detail");
+const reasonStatus = document.getElementById("reason-status");
 const STORY_PANEL_VARIANTS = ["death", "death-stake", "death-latin", "death-proof", "death-logic"];
 const STORY_PANEL_IMPACT_CLASS = "story-panel--impact";
 
@@ -313,6 +314,7 @@ export class VaultStoryScene extends Phaser.Scene {
     this.currentInteractables = this.createInteractables(this.currentRoom);
     logline.textContent = this.currentRoom.entryText;
     this.updateHudText();
+    this.updateReasonHud();
     this.updateClueHud();
 
     if (this.currentRoom.type === "cinematic") {
@@ -675,11 +677,19 @@ export class VaultStoryScene extends Phaser.Scene {
             },
           });
         } else {
+          const remainingReason = this.gameState.decreaseReason(20);
+          this.updateReasonHud();
+
+          if (this.gameState.isMadness()) {
+            this.openMadnessGameOver();
+            return;
+          }
+
           this.showStoryOutcome({
             kicker: obstacle.title,
             title: "Fel Metod",
-            body: option.outcome,
-            buttonLabel: "Försök igen",
+            body: `${option.outcome}\n\n— ${obstacle.countessReaction}\n\nReasonPoints kvar: ${remainingReason}/100`,
+            buttonLabel: "Försök igen (-20)",
             variant: "death",
             onContinue: () => {
               this.openObstacleScene(room, obstacle, onCleared);
@@ -696,6 +706,28 @@ export class VaultStoryScene extends Phaser.Scene {
       choices,
       hint: "Välj Edmunds rationella lösning på det irrationella problemet.",
     });
+  }
+
+  openMadnessGameOver() {
+    this.gameState.storyComplete = true;
+    this.showStoryChoices({
+      kicker: "GAME OVER",
+      title: "Madness",
+      body: "Dr. Edmund Graves har rationaliserat sig själv rakt in i psykologiskt haveri. Förnuftet är slut, mörkret applåderar.",
+      choices: [
+        {
+          label: "Starta om från början",
+          onSelect: () => {
+            this.gameState = new GameState();
+            this.enterRoom(this.gameState.currentRoomId);
+          },
+        },
+      ],
+      hint: "ReasonPoints nådde 0.",
+    });
+    this.setStoryPanelVariant("death");
+    statusLabel.textContent = "GAME OVER: Madness";
+    logline.textContent = "Loggbok: Kliniskt omdöme förbrukat.";
   }
 
   showStoryChoices({ kicker, title, body, choices, hint }) {
@@ -872,6 +904,15 @@ export class VaultStoryScene extends Phaser.Scene {
     statusLabel.textContent = `${level.title}: ${this.currentRoom.title} (${clueCount}/${Object.keys(CLUE_DEFINITIONS).length} ledtrådar)`;
   }
 
+  updateReasonHud() {
+    if (!reasonStatus) {
+      return;
+    }
+
+    const reason = this.gameState.getReasonPoints();
+    reasonStatus.textContent = `${reason} / 100 rationella poäng`;
+  }
+
   getProtagonist() {
     return this.characterActors.find((actor) => actor.id === "dr-edmund-graves") ?? null;
   }
@@ -936,22 +977,22 @@ function buildCinematicChoices(room) {
     return [
       {
         label: "Låt Countess presentera jakten",
-        response: "Välkomna, små ensiffriga varelser. Idag ska vi följa Dr. Edmund Graves. Han har rest hit med en väska full av träpinnar och ett ego som kräver eget postnummer. Han tror han ska jaga en vampyr. Det är som att försöka stoppa ett jordskalv med ett argt skrivet brev.",
+        response: "Välkomna, små atomer. Idag följer vi Dr. Edmund Graves, en man som tror att han kan bota ondskan med en rejäl dos kinin.",
         logline: "Loggbok: Jag har accepterat uppdraget. Gregor ska undersökas, avfärdas och vid behov spetsas med all den värdighet han själv verkar sakna.",
       },
       {
         label: "Begär bakgrunden utan krumbukter",
-        response: "Edmund är arg för att Gregor inte har speglat sig på tre veckor och äter sin biff så blodig att den fortfarande försöker beställa förrätt. Edmund har räknat ut – med en räknesticka, såklart – att Gregor är en vampyr. Jag har låtit bli att nämna att speglarna här inne slutade fungera när de såg Gregors ansikte och begick kollektivt självmord.",
+        response: "Edmund har räknat ut att Gregor är en vampyr. Han missade att speglarna här begick självmord för länge sedan när de fick se husets invånare i arbete.",
         logline: "Loggbok: Gregor uppvisar enligt uppgift alla klassiska vampyrtecken, vilket gör mig misstänksam eftersom inget här hittills haft vett att vara klassiskt.",
       },
       {
         label: "Fråga om slottets rykte",
-        response: "Byborna påstår att slottet andas. Jag säger att det bara är extremt dålig isolering och en och annan bortglömd gudom i källaren som snarkar. Edmund planerar att bota 'det ockulta' med en rejäl dos kinin och en god natts sömn.",
+        response: "Byborna säger att slottet andas. Jag säger dålig isolering, drag i stenmurarna och en landsbygd med aktiv fantasi.",
         logline: "Loggbok: Slottets rykte vilar på folktro, dålig isolering och människor med för mycket fritid. En sund man borde kunna överleva det värre än så här.",
       },
       {
         label: "Be om Countess personliga åsikt om Edmund",
-        response: "Han är en man som skulle försöka mäta omkretsen på ett svart hål med ett måttband av trä. Jag gav honom rum nummer 13 bara för att se om hans ansikte blev asymmetriskt av ren irritation. Det blev det. Det är min enda underhållning för veckan.",
+        response: "Han försöker mäta svarta hål med ett måttband av trä. Jag gav honom rum 13 enbart för att se hans ansikte ge upp symmetri.",
         logline: "Loggbok: Countess roar sig med att irritera mig. Jag noterar detta som dåligt bordsskick, inte demonologi.",
       },
     ];
@@ -961,23 +1002,23 @@ function buildCinematicChoices(room) {
     return [
       {
         label: "Anteckna observationer (Kallt förnuft)",
-        response: "Loggbok: Den självlysande dimman beror troligen på temperaturinversion och sankmarksdis. Att träden precis försökte stjäla min hatt är en klassisk optisk illusion orsakad av trötthet och dålig belysning.",
-        logline: "Loggbok: Den självlysande dimman beror troligen på temperaturinversion och sankmarksdis. Att träden precis försökte stjäla min hatt är en klassisk optisk illusion orsakad av trötthet och dålig belysning.",
+        response: "Loggbok: Dimman beror på temperaturinversion. Snyftningarna i skogen är rävar med halsfluss.",
+        logline: "Loggbok: Dimman beror på temperaturinversion. Snyftningarna i skogen är rävar med halsfluss.",
       },
       {
         label: "Analysera de flygande varelserna",
-        response: "Jag såg precis en fisk flyga genom luften. Slutsats: En ovanligt spänstig sparv täckt av alger. Ornitologin i det här landet är sannerligen under all kritik.",
-        logline: "Loggbok: Flygande fisk är fortfarande ett sämre antagande än misslyckad fågelskådning. Jag står fast vid att naturen här bara är ouppfostrad.",
+        response: "En flygande fisk? Slutsats: En ovanligt spänstig sparv täckt av alger.",
+        logline: "Loggbok: Flygande fisk är fortfarande ett sämre antagande än misslyckad fågelskådning.",
       },
       {
         label: "Kommentera kuskens plötsliga mutation",
-        response: "Kusken har slutat svara på tilltal och har nu tre extra leder i nacken. Troligen en lokal form av reumatism kombinerat med en mycket styv krage.",
-        logline: "Loggbok: Kusken lider antingen av grotesk ledproblematik eller lokal sedvana. Jag ser ännu ingen anledning att blanda in helvetet.",
+        response: "Kusken har tre extra leder i nacken. Troligen en lokal form av reumatism.",
+        logline: "Loggbok: Kusken lider av lokal reumatism och en djupt beklaglig hållning.",
       },
       {
         label: "Notera vägens skick",
-        response: "Vägen är så lerig att vagnshjulen nu roterar mot klockan medan vi åker framåt. Ett intressant, men rent mekaniskt, fenomen som säkert kan förklaras med Newtons tredje lag... om man blundar lite.",
-        logline: "Loggbok: Vägen uppför sig som en förolämpning mot mekaniken, men tills vidare tänker jag skylla på lera innan jag skyller på avgrunden.",
+        response: "Hjulen roterar mot klockan medan vi åker framåt. Ett rent mekaniskt fenomen.",
+        logline: "Loggbok: Vägen förolämpar mekaniken, men jag skyller tills vidare på lera.",
       },
     ];
   }
@@ -986,23 +1027,23 @@ function buildCinematicChoices(room) {
     return [
       {
         label: "Analysera skuggorna",
-        response: "De skiftande statyskuggorna bedöms vara molnrörelser. Att statyn precis blinkade åt mig är en biverkning av det billiga vinet på tåget.",
-        logline: "Loggbok: Skuggor som beter sig illa är fortfarande skuggor. Jag vägrar ge stenfigurer personlighet innan de fyller i rätt blanketter.",
+        response: "Att statyn precis blinkade är en biverkning av det billiga vinet på tåget.",
+        logline: "Loggbok: Skuggor som beter sig illa är fortfarande bara skuggor.",
       },
       {
         label: "Identifiera den märkliga doften",
-        response: "Det luktar salt, tång och ångest. Mycket märkligt för ett slott mitt i bergen. Troligen en underjordisk saltåder... eller en ovanligt stor och bortglömd ansjovis-beställning.",
-        logline: "Loggbok: Ett bergsslott ska inte lukta hamn, men det är fortfarande mer rimligt med dålig logistik än med förbannade djuphavsgudar.",
+        response: "Det luktar salt och ångest. Troligen en ovanligt stor och bortglömd ansjovis-beställning.",
+        logline: "Loggbok: Ett bergsslott ska inte lukta hamn, men dålig logistik är ännu rimligare än undergång.",
       },
       {
         label: "Undersök brunnens blå sken",
-        response: "Brunnen avger ett elektriskt blått ljus. En klassisk fosforescerande algreaktion. Jag borde skriva en artikel om det, om jag inte vore upptagen med att jaga en myt.",
-        logline: "Loggbok: Självlysande brunnar är ovärdiga men inte omöjliga. Algeri, kemi och lokal dumhet täcker fortfarande det mesta.",
+        response: "Blått ljus? En klassisk fosforescerande algreaktion. Jag borde skriva en artikel.",
+        logline: "Loggbok: Självlysande brunnar är ovärdiga men inte omöjliga.",
       },
       {
         label: "Kritisera arkitekturen",
-        response: "Slottet Bezdna bryter mot minst tre termodynamiska lagar och en lokal ordningsstadga. Det ser ut att vara byggt av fryst hat, vilket enligt den kemiska periodiska tabellen inte finns. Alltså är det nog bara kalksten med hög salthalt.",
-        logline: "Loggbok: Byggnaden förolämpar både fysiken och stadsplanekontoret, men jag tänker ändå bokföra den under arkitektonisk inkompetens.",
+        response: "Slottet är byggt av fryst hat, vilket enligt periodiska systemet inte finns. Alltså är det kalksten.",
+        logline: "Loggbok: Byggnaden förolämpar fysiken men förblir sannolikt kalksten.",
       },
     ];
   }
@@ -1011,7 +1052,7 @@ function buildCinematicChoices(room) {
     return [
       {
         label: "Låt Countess fälla sista repliken",
-        response: "Och där har vi det. Edmund Graves överlevde. Han gick hem och skrev en avhandling om hur 'kosmiska fasor' egentligen bara är en sällsynt form av statisk elektricitet och dålig ventilation. Han är lycklig i sin ignorans.",
+        response: "Edmund Graves överlevde för att han var för trångsynt för att dö. Han kallar numera kosmiska fasor för statisk elektricitet och sover gott i sin ignorans.",
         logline: room.finalText ?? room.rationalization,
         buttonLabel: "Ridå",
       },
@@ -1056,25 +1097,25 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
       {
         label: "Fråga Gregor om han är vampyren",
         responseTitle: "Gregor",
-        response: "En vampyr? Sir, jag har varken elegansen, hyn eller budgeten för det. Jag är bara olycklig nog att vara anställd under något betydligt mer oaptitligt än en fladdermus.",
+        response: "Sir, jag har varken budgeten eller garderoben för det.",
         logline: roomTask.completionText,
       },
       {
         label: "Kommentera hans bleka uppsyn",
         responseTitle: "Edmund Graves",
-        response: "Ni ser ut som en läkare som beställt en vampyr och fått fel leverans. Det händer oftare än man tror här inne. Kan jag fresta med lite te och existentialism?",
+        response: "Ni ser ut som en läkare som beställt en vampyr och fått fel leverans.",
         logline: roomTask.completionText,
       },
       {
         label: "Kräv raka svar om vem han tjänar",
         responseTitle: "Gregor",
-        response: "Inte en greve. Jag tjänar ett djupare elände. Något som gör Dracula till en dussinfigur i en dålig dockteater. Vi talar om varelser som inte ens har ett personnummer.",
+        response: "Något som gör Dracula till en dussinfigur i en dålig dockteater.",
         logline: "Loggbok: Gregor passar dåligt som vampyr och oroväckande bra som underhuggare åt något som borde ha stannat på havets botten.",
       },
       {
         label: "Kritisera inredningen inför Gregor",
         responseTitle: "Edmund Graves",
-        response: "Det här stället är en arkitektonisk skymf. Tapeterna ser ut att ha vuxit fram ur en feberdröm hos en djuphavsfisk. Dör era gäster av estetisk chock snarare än blodförlust?",
+        response: "Dör era gäster av estetisk chock snarare än blodförlust?",
         logline: "Loggbok: Inredningen utgör ett aktivt angrepp på smak, syn och civiliserat uppförande. Det är nästan värre än vampyrism.",
       },
     ];
@@ -1085,25 +1126,25 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
       {
         label: "Undersök glasen efter blodspår",
         responseTitle: "Edmund Graves",
-        response: "Inte blod. Bara mörkt vin och en stank av fiskig saltlake. Det är nästan oförskämt att inte vara vampyriskt. Var är dramatiken?",
+        response: "Inte blod. Bara mörkt vin och stank av fiskig saltlake. Oförskämt!",
         logline: "Loggbok: Serveringen styrker inte vampyrteorin. Spåren pekar mot havslukt, brådska och något rituellt snarare än något blodsugande.",
       },
       {
         label: "Notera Gregors gasbesvär",
-        responseTitle: "Loggbok",
-        response: "Gregor rapar upp en grön dimma som formar sig till en liten, förtvivlad tentakel. Edmund antecknar: 'Patienten uppvisar ovanliga gasbesvär. Ordinera bikarbonat och eventuellt en exorcism'.",
+        responseTitle: "Edmund Graves",
+        response: "Patienten rapar upp en grön tentakel-dimma. Ordinera bikarbonat. Gregor ser sårad ut men medger att det lindrar tillfälligt.",
         logline: roomTask.completionText,
       },
       {
         label: "Muttra om bristande arbetsmoral",
         responseTitle: "Edmund Graves",
-        response: "Om Gregor är vampyr, har han en nedslående arbetsmoral. Inte en enda dramatisk blodpöl eller kvinna i nattlinne som svimmar. Det var bättre förr.",
+        response: "Inte en enda dramatisk blodpöl. Gregor är en usel vampyr.",
         logline: "Loggbok: Ju längre detta pågår, desto mindre liknar Gregor en vampyr och desto mer liknar jag en man som valt fel yrkesdag.",
       },
       {
         label: "Fråga om menyn innehåller något 'levande'",
         responseTitle: "Gregor",
-        response: "Vi slutade med färskvaror när kocken började höra röster från stekpannan. Nu serverar vi mest saker som har gett upp hoppet. Smaka på soppan – den är gjord på tårar och jod.",
+        response: "Vi serverar mest saker som har gett upp hoppet. Smaka på soppan, den är gjord på jod.",
         logline: "Loggbok: Menyn hade fått vilken läkare som helst att ringa efter hjälp, men inte den sortens hjälp som bär vitlök eller kors.",
       },
     ];
@@ -1114,25 +1155,25 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
       {
         label: "Sök efter vampyrblod i genealogin",
         responseTitle: "Edmund Graves",
-        response: "Liggaren är full av skulder och märkliga havsresor, men tom på anständig vampyrism. Det verkar som om den här familjen var mer intresserad av marinbiologi än nekromanti.",
+        response: "Fullt av skulder och havsresor. Den här familjen var mer intresserad av bläckfiskar än vampyrer.",
         logline: roomTask.completionText,
       },
       {
         label: "Fokusera på de kosmiska noteringarna",
-        responseTitle: "Loggbok",
-        response: "Marginalanteckningarna talar om stjärnor som väntar under världen. Detta är sämre än vampyrer. Det är, ur metodsynpunkt, djupt opraktiskt och ovetenskapligt.",
+        responseTitle: "Gregor",
+        response: "Stjärnor under världen? Djupt opraktiskt, sir. Jag har försökt säga det till familjen i åratal utan större framgång.",
         logline: "Loggbok: Dokumenten pekar bort från kistor och mot något äldre, blötare och betydligt sämre för min sinnesfrid.",
       },
       {
         label: "Försök behålla professionell värdighet",
         responseTitle: "Edmund Graves",
-        response: "Jag kom hit för att hitta huggtänder. I stället sitter jag med ett släktarkiv som luktar tång och undergång. Detta är en vetenskaplig skandal av episka proportioner.",
+        response: "Jag kom hit för huggtänder, inte för ett arkiv som luktar tång. Gregor svarar med en suck som låter hundra år gammal.",
         logline: "Loggbok: Jag kom hit för huggtänder och får i stället marin släktforskning. Universum uppvisar återigen en oförlåtlig brist på fokus.",
       },
       {
         label: "Hitta en bok som faktiskt verkar vettig",
         responseTitle: "Edmund Graves",
-        response: "Edmund drar fram 'Logik för de hopplösa'. Han finner att sidorna består av torkad tång och att texten flyttar på sig. 'Ett tryckfel!' ryter han. 'Hela universum är ett tryckfel!'",
+        response: "Sidorna består av tång och texten flyttar på sig. Hela universum är ett tryckfel!",
         logline: "Loggbok: Ett bibliotek där texten flyttar på sig bör stängas, brännas eller åtminstone få indraget statsbidrag.",
       },
     ];
@@ -1143,25 +1184,25 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
       {
         label: "Läs plaketten som bevismaterial",
         responseTitle: "Loggbok",
-        response: "Generationer av skandal och fromt vansinne. Namnen slutar plötsligt i en gren som tycks ha bytt heraldik mot något som liknar en arg bläckfisk. Ovetenskapligt!",
+        response: "Heraldiken föreställer en arg bläckfisk. Ovetenskapligt!",
         logline: roomTask.completionText,
       },
       {
         label: "Kritisera porträttens uppsyn",
         responseTitle: "Edmund Graves",
-        response: "Ingen människa borde behöva växa upp under så många anklagande oljemålningar. De ser mindre levande ut än skvallriga. Och varför har den där greven gälar?",
+        response: "Varför har den där greven gälar? Han behöver en kirurg, inte rödvin.",
         logline: "Loggbok: Släktens porträtt avslöjar att dåligt blod inte alltid betyder vampyrism. Ibland betyder det bara generationer av katastrofal avel.",
       },
       {
         label: "Följ ledtråden mot släktens mörka gren",
-        responseTitle: "Loggbok",
-        response: "Heraldiken föreställer en krabba som äter en sol. Symboliken är oklar, men färgvalet är direkt vidrigt. Jag misstänker att de led av kollektivt färgblindhet och dålig smak.",
+        responseTitle: "Gregor",
+        response: "De led av kollektiv färgblindhet och dålig smak. Gälarna hjälpte inte heller, om ni frågar mig, vilket ni tyvärr gjorde.",
         logline: "Loggbok: Heraldiken pekar mindre mot fladdermöss och mer mot skaldjur med storhetsvansinne. Detta är en ovälkommen utveckling.",
       },
       {
         label: "Konfrontera ett porträtt direkt",
         responseTitle: "Edmund Graves",
-        response: "Sluta stirra, sir! Er nässtruktur tyder på en degeneration som inte ens en kista i Transsylvanien kan förklara. Ni behöver en duktig kirurg, inte mer rödvin.",
+        response: "Sluta stirra! Er nässtruktur tyder på degeneration.",
         logline: "Loggbok: Porträtten ser sjuka ut nog att kräva kirurgi, men tekniskt sett är de fortfarande färg på duk och därmed under min värdighet att frukta.",
       },
     ];
@@ -1172,25 +1213,25 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
       {
         label: "Stabilisera retorten med precision",
         responseTitle: "Edmund Graves",
-        response: "Behållaren lugnar sig under handen, som om vetenskapen fortfarande har viss auktoritet här. Tyvärr luktar innehållet mer hamnbotten än apotek.",
+        response: "Behållaren lugnar sig. Vetenskapen har fortfarande auktoritet.",
         logline: roomTask.completionText,
       },
       {
         label: "Identifiera innehållet med irritation",
         responseTitle: "Loggbok",
-        response: "Blandningen innehåller organiska rester och ett slem jag vägrar beskriva före middagen. Det liknar inget jag skulle ordinera en levande patient. Möjligen en död krabba.",
+        response: "Liknar inget jag skulle ordinera en levande patient. Möjligen en död krabba.",
         logline: "Loggbok: Innehållet i retorterna talar emot vampyrteorin och emot all anständig laboratoriepraxis. Jag känner mig personligen förolämpad av kemin.",
       },
       {
         label: "Medge att en vampyr hade varit enklare att hantera",
         responseTitle: "Edmund Graves",
-        response: "En vampyr kräver pålar och latin. Vad detta kräver verkar snarare vara marinbiologi och ett starkare nervsystem. Jag har alltid hatat fisk.",
+        response: "Pålar är lättare än marinbiologi. Jag har alltid hatat fisk.",
         logline: "Loggbok: En enkel vampyr hade varit semester jämfört med detta. Jag saknar redan den tid då problemet kunde lösas med trä och latin.",
       },
       {
         label: "Försök ställa en diagnos på slottets 'sjukdom'",
-        responseTitle: "Edmund Graves",
-        response: "Det är uppenbart. Fastigheten lider av dimensionell instabilitet orsakad av dålig isolering mot etern. Jag föreslår att vi amputerar västra tornet omedelbart.",
+        responseTitle: "Gregor",
+        response: "Amputera västra tornet omedelbart? Om det hjälper mot min huvudvärk, doktor, ska jag personligen hämta sågen.",
         logline: "Loggbok: Om ett hus kan få en diagnos, så lider detta av avancerad arkitektonisk galenskap med metastaser i varje torn.",
       },
     ];
@@ -1213,13 +1254,13 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
       {
         label: "Tvinga varelsen till räkenskap (Saltet)",
         responseTitle: "Loggbok",
-        response: "Edmund tömmer ett kilo salt på golvet. Gregor faller på knä och snyftar: 'Fyrtiofemtusenåttahundratolv korn... och alla är de hånfullt kubiska!' Edmund ler: 'Matematik är universums poliskonstapel!'",
+        response: "Edmund strör salt. Gregor snyftar: '45 812 korn... alla hånfullt kubiska!'",
         logline: "Loggbok: Saltet framkallar ett räkneutbrott så våldsamt att jag för ett ögonblick känner ömhet för matematikens disciplinära möjligheter.",
       },
       {
         label: "Fråga om namnet på herren han fruktar",
         responseTitle: "Gregor",
-        response: "Ni kommer snart höra det i väggarna ändå: Cthulhu. Där, nu är kvällen förstörd ordentligt. Hoppas ni är nöjd med er lilla utfrågning.",
+        response: "Cthulhu. Där, nu är kvällen förstörd ordentligt.",
         logline: "Loggbok: Gregor uttalar till slut namnet Cthulhu, vilket inte förekommer i någon seriös läkarbok och därför naturligtvis är mycket oroande.",
       },
     ];
@@ -1254,7 +1295,7 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
         responseTitle: missingClues.length ? "Död Genom Halv Teori" : "Edmund Graves",
         response: missingClues.length
           ? `Edmund försöker upprepa laboratoriets och katakombernas lärdomar, men han går in i striden med halva sanningen saknad. Utan ${missingClues.map((clueId) => CLUE_DEFINITIONS[clueId]?.title ?? clueId).join(", ")} blir slaget osammanhängande, och Gregor river ned honom innan metoden tar form.`
-          : "Edmund blandar spriten med saltet och kastar den brinnande vätskan. Det blir en kemisk reaktion som luktar som en exploderande sushibar. Gregor skriker: 'Nej! Det är så... vardagligt!' Han imploderar i en puff av logik.",
+          : "Edmund blandar spriten med saltet och kastar den brinnande vätskan. Vetenskapen blir för tråkig för Gregor att motstå. Han imploderar i en puff av vardaglig kemi.",
         logline: missingClues.length
           ? `Loggbok: Jag försökte avsluta saken med en halv teori och fullt högmod. Saknade ledtrådar: ${missingClues.map((clueId) => CLUE_DEFINITIONS[clueId]?.title ?? clueId).join(", ")}.`
           : roomTask.completionText,
@@ -1265,9 +1306,9 @@ function buildRoomChoices(room, roomTask, collectedClues = []) {
         buttonLabel: missingClues.length ? "Sök fler ledtrådar" : "Till Countess",
       },
       {
-        label: "Försök muta monstret med logik",
+        response: "Edmund åker hem. Gregor är en fläck. Countess tackar för underhållningen medan Edmund fortsätter kalla kosmiska fasor för statisk elektricitet.",
         responseTitle: "Död Genom Ren Självsäkerhet",
-        response: "Edmund drar fram sitt fickur. 'Titta här, Gregor! Ser du hur sekundvisaren rör sig? Det kallas linjär tid! Det finns ingen plats för tentakler i ett välfungerande schema!' Gregor svarar genom att äta upp uret.",
+        response: "Edmund visar sitt fickur. Gregor äter upp det. 'Tid smakar mässing.'",
         logline: "Loggbok: Att argumentera med Gregor visade sig lika fruktbart som att undervisa en storm i etikett. Monstret åt dessutom mitt ur.",
         completesTask: false,
         retryRoom: true,

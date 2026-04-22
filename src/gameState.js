@@ -4,6 +4,7 @@ import { ROOM_SEQUENCE, getLevelForRoom, getNextRoomId, getRoomDefinition } from
 
 export class GameState {
   constructor() {
+    this.reasonPoints = 100;
     this.collectedClues = new Set();
     this.roomState = new Map(
       ROOM_SEQUENCE.map((roomId) => [
@@ -121,6 +122,19 @@ export class GameState {
     return [...this.collectedClues];
   }
 
+  getReasonPoints() {
+    return this.reasonPoints;
+  }
+
+  decreaseReason(points = 20) {
+    this.reasonPoints = Math.max(0, this.reasonPoints - points);
+    return this.reasonPoints;
+  }
+
+  isMadness() {
+    return this.reasonPoints <= 0;
+  }
+
   isRoomTaskComplete(roomId = this.currentRoomId) {
     return this.getRoomFlags(roomId).taskCompleted;
   }
@@ -150,6 +164,7 @@ export class GameState {
     return {
       observedRooms,
       totalRooms: ROOM_SEQUENCE.length,
+      reasonPoints: this.reasonPoints,
       currentRoomId: this.currentRoomId,
       currentLevel: this.getCurrentLevel(),
       storyComplete: this.storyComplete,
